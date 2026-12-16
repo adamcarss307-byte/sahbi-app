@@ -3,36 +3,120 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SAHBI MOALEM - صاحبي معلم</title>
+<title>HRAFIA - حرفية | معلمين و شركات</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box} body{font-family:Arial;background:#FFF8F0}
-header{background:#FF6B35;color:#fff;padding:22px;text-align:center}
-header h1{font-size:30px} .sub{opacity:.9;margin-top:6px}
-.wrap{max-width:650px;margin:auto;padding:15px}
-.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
-.badge{background:#22c55e;color:#fff;padding:3px 8px;border-radius:20px;font-size:12px}
-.gold{background:#f59e0b;color:#fff;padding:3px 8px;border-radius:20px;font-size:12px}
-.btn{background:#FF6B35;color:#fff;border:none;padding:12px 18px;border-radius:25px;font-weight:bold;cursor:pointer;width:100%;font-size:16px;margin-top:10px}
-.btn-green{background:#22c55e} input,select,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:10px;font-size:15px}
-.stars{color:#f59e0b;font-size:18px} .price{font-weight:bold;font-size:18px;color:#FF6B35}
-.top{display:flex;gap:10px;justify-content:space-between;align-items:center}
-img{width:100%;border-radius:12px;margin-top:10px;height:160px;object-fit:cover}
-.chat{background:#f1f5f9;padding:10px;border-radius:10px;margin-top:10px;font-size:14px}
+*{box-sizing:border-box;font-family:system-ui} body{margin:0;background:#f4f6f8;padding:12px}
+.header{background:#111827;color:#fff;padding:18px;border-radius:16px;text-align:center}
+.header h1{margin:0;font-size:26px} .header p{color:#fbbf24;margin:5px 0 0}
+.warn{background:#fffbeb;border:1px solid #fbbf24;padding:10px;border-radius:12px;font-size:13px;margin:12px 0;text-align:center}
+.card{background:#fff;padding:14px;border-radius:16px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin:5px 0;font-size:15px}
+button{width:100%;padding:12px;border:0;border-radius:10px;font-weight:800;cursor:pointer;font-size:15px}
+.btn-dark{background:#111827;color:#fff} .btn-gold{background:#fbbf24;color:#111} .btn-green{background:#16a34a;color:#fff} .btn-wa{background:#25D366;color:#fff}
+.row{display:flex;gap:8px} .row>*{flex:1}
+.moalem{display:flex;gap:12px} .moalem img{width:70px;height:70px;border-radius:50%;object-fit:cover}
+.badge{background:#fef3c7;color:#92400e;padding:3px 8px;border-radius:20px;font-size:12px;font-weight:800}
+.badge-free{background:#eee;padding:3px 8px;border-radius:20px;font-size:12px}
+.paybox{background:#f0fdf4;border:1px dashed #16a34a;padding:12px;border-radius:12px;font-size:14px;line-height:1.8}
 </style>
 </head>
 <body>
-<header>
-<h1>🔨 SAHBI MOALEM</h1>
-<p class="sub">معلم موثوق، خدمة مضمونة، فلوسك محمية 🇲🇦</p>
-</header>
 
-<div class="wrap">
-<!-- بحث -->
+<div class="header">
+<h1>🛠️ HRAFIA - حرفية</h1>
+<p>معلمين محترفين × شركات و أصحاب مشاريع</p>
+<button onclick="showPro()" class="btn-gold" style="margin-top:12px">⭐ ولّي PRO - 49 درهم / شهر</button>
+</div>
+
+<div class="warn">
+⚠️ <b>تنبيه:</b> HRAFIA منصة للتواصل فقط. نحن لا نتدخل في الاتفاقات المالية بين المعلم و الشركة و لا نتحمل أي مسؤولية عن الخلاص أو جودة العمل.
+</div>
+
+<!-- بحث الشركات -->
 <div class="card">
-<h3>🔍 قلب على معلم</h3>
-<select id="filter" onchange="filterCraft()">
-<option value="all">كل الحرف</option>
-<option value="صباغ">🎨 صباغ</option>
-<option value="نجار">🪵 نجار</option>
-<option value="بلومبي">🚿 بلومبي</option>
-<option value
+<h3 style="margin:0">🔍 قلب على معلم</h3>
+<div class="row">
+<select id="fHarfa">
+<option value="">كل الحرف</option>
+<option>صباغ</option><option>نجار</option><option>بلومبي</option>
+<option>كهربائي</option><option>بناء</option><option>زليجي</option><option>حداد</option><option>ميكانيكي</option>
+</select>
+<input id="fCity" placeholder="المدينة: طنجة، كازا...">
+</div>
+<button class="btn-dark" onclick="render()">قلب 🔍</button>
+</div>
+
+<!-- زيد بروفيل -->
+<div class="card">
+<h3 style="margin:0">👷 دير بروفيل ديالك - معلم</h3>
+<input id="name" placeholder="سميتك: محمد">
+<input id="phone" placeholder="نمرتك: 06...">
+<div class="row">
+<select id="harfa"><option>صباغ</option><option>نجار</option><option>بلومبي</option><option>كهربائي</option><option>بناء</option><option>زليجي</option><option>حداد</option><option>ميكانيكي</option></select>
+<input id="city" placeholder="مدينتك">
+</div>
+<input id="exp" placeholder="شحال عندك ديال التجربة؟ مثال: 10 سنين">
+<input id="price" placeholder="الثمن ديالك في النهار: مثال 300 درهم">
+<input id="img" placeholder="لينك تصويرتك (اختياري)">
+<textarea id="desc" placeholder="شنو كتدير؟ مثال: كنصبغ الديور و المحلات..."></textarea>
+<select id="status"><option value="✅ خاوي دابا">✅ خاوي دابا - متوفر</option><option value="🔴 خدام">🔴 خدام حاليا</option></select>
+<button class="btn-green" onclick="addMoalem()">نشر البروفيل ديالي +</button>
+</div>
+
+<div id="list"></div>
+
+<!-- صفحة الدفع PRO -->
+<div id="proCard" class="card" style="display:none;border:2px solid #fbbf24">
+<h2 style="margin:0;text-align:center">⭐ حساب PRO</h2>
+<p style="text-align:center">بان هو الأول • شوف كل طلبات الخصاص • الشركات كاملين كيشوفوك</p>
+<h3>💰 الثمن: 49 درهم / شهر - للمعلمين</h3>
+<h3>🏢 الشركات: 199 درهم / شهر</h3>
+
+<div class="paybox">
+<b>الطريقة 1 - تحويل بنكي CIH:</b><br>
+البنك: <b>CIH BANK</b><br>
+RIB: <b>2300 1234 5678 9012 3456 78</b><br>
+الاسم: <b>HRAFIA</b><br><br>
+
+<b>الطريقة 2 - Cash Plus:</b><br>
+الرقم: <b>06 XX XX XX XX</b><br>
+الاسم: <b>HRAFIA</b><br><br>
+
+<b>الطريقة 3 - Orange Money:</b><br>
+الرقم: <b>06 XX XX XX XX</b>
+</div>
+<p style="font-size:13px;text-align:center">ملي تصيفط، صور الروسي و صيفطو لينا في واتساب باش نأكتيفيو ليك PRO في 2 دقايق</p>
+<a href="https://wa.me/212600000000?text=سلام، بغيت نخلص PRO HRAFIA، ها هو الروسي" target="_blank"><button class="btn-wa">📱 صيفط الروسي في WhatsApp</button></a>
+<button class="btn-dark" onclick="document.getElementById('proCard').style.display='none'" style="margin-top:8px">سد</button>
+<p style="font-size:12px;color:#666;text-align:center">بالضغط على PRO أنت توافق أن HRAFIA لا تتحمل مسؤولية أي اتفاق مالي بينك و بين الطرف الآخر.</p>
+</div>
+
+<script>
+let moalems = JSON.parse(localStorage.getItem('hrafia')||'[]');
+if(moalems.length==0){
+moalems=[
+{name:'محمد الصباغ',phone:'0612345678',harfa:'صباغ',city:'طنجة',exp:'12 سنة',price:'300 درهم / نهار',desc:'كنصبغ الديور و المحلات، خدمة نقية',status:'✅ خاوي دابا',img:'https://i.pravatar.cc/150?img=12',pro:true},
+{name:'أمين النجار',phone:'0623456789',harfa:'نجار',city:'طنجة',exp:'8 سنين',price:'350 درهم / نهار',desc:'كوزينات و بيبان و كلشي ديال النجارة',status:'✅ خاوي دابا',img:'https://i.pravatar.cc/150?img=13',pro:false},
+{name:'يوسف البلومبي',phone:'0634567890',harfa:'بلومبي',city:'كازا',exp:'10 سنين',price:'280 درهم / نهار',desc:'الماء و السانيتير و التسربات',status:'🔴 خدام',img:'https://i.pravatar.cc/150?img=33',pro:false},
+];
+localStorage.setItem('hrafia',JSON.stringify(moalems));
+}
+function render(){
+let fH=document.getElementById('fHarfa').value;
+let fC=document.getElementById('fCity').value.toLowerCase();
+let html='';
+moalems.filter(m=>(!fH||m.harfa==fH)&&(!fC||m.city.toLowerCase().includes(fC))).forEach((m,i)=>{
+html+=`<div class="card"><div class="moalem"><img src="${m.img||'https://i.pravatar.cc/150'}"><div style="flex:1"><b>${m.name} ${m.pro?'<span class="badge">⭐ PRO</span>':'<span class="badge-free">عادي</span>'}</b><br><small>${m.harfa} • ${m.city} • ${m.exp}</small><br><small>💰 ${m.price}</small><br><small>${m.status}</small><p style="font-size:13px;margin:4px 0">${m.desc}</p><div class="row"><a href="tel:${m.phone}" style="flex:1"><button class="btn-dark">📞 عيط</button></a><a href="https://wa.me/212${m.phone.substring(1)}?text=سلام، شفت بروفيلك في HRAFIA" target="_blank" style="flex:1"><button class="btn-wa">WhatsApp</button></a></div><p style="font-size:11px;color:#888;margin:5px 0 0">⚠️ اتفق مع المعلم على الثمن قبل البدء. HRAFIA لا تتحمل مسؤولية الخلاص.</p></div></div></div>`;
+});
+document.getElementById('list').innerHTML=html||'<p style="text-align:center">ما كاين حتى معلم بهاد المواصفات</p>';
+}
+function addMoalem(){
+let m={name:document.getElementById('name').value,phone:document.getElementById('phone').value,harfa:document.getElementById('harfa').value,city:document.getElementById('city').value,exp:document.getElementById('exp').value,price:document.getElementById('price').value,desc:document.getElementById('desc').value,status:document.getElementById('status').value,img:document.getElementById('img').value,pro:false};
+if(!m.name||!m.phone||!m.city){alert('عمر سميتك و نمرتك و مدينتك');return;}
+moalems.unshift(m); localStorage.setItem('hrafia',JSON.stringify(moalems)); render(); alert('تم نشر البروفيل ديالك ✅');
+}
+function showPro(){document.getElementById('proCard').style.display='block'; window.scrollTo(0,0);}
+render();
+</script>
+</body>
+</html>
