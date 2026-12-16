@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HRAFIA - حرفية PRO</title>
+<title>HRAFIA PRO - عقد العمل</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui} body{margin:0;background:#f1f5f9;padding:10px;padding-bottom:80px}
 .header{background:#111827;color:#fff;padding:16px;border-radius:16px;text-align:center;position:sticky;top:10px;z-index:10}
@@ -11,14 +11,17 @@
 .card{background:#fff;padding:14px;border-radius:16px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.06)}
 input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin:5px 0;font-size:15px}
 button{width:100%;padding:12px;border:0;border-radius:10px;font-weight:800;cursor:pointer;font-size:15px;margin:4px 0}
-.btn-dark{background:#111827;color:#fff} .btn-gold{background:#fbbf24;color:#111} .btn-green{background:#16a34a;color:#fff} .btn-wa{background:#25D366;color:#fff} .btn-red{background:#ef4444;color:#fff} .btn-blue{background:#2563eb;color:#fff}
+.btn-dark{background:#111827;color:#fff} .btn-gold{background:#fbbf24;color:#111} .btn-green{background:#16a34a;color:#fff} .btn-wa{background:#25D366;color:#fff} .btn-red{background:#ef4444;color:#fff} .btn-blue{background:#2563eb;color:#fff} .btn-gray{background:#e2e8f0;color:#111}
 .row{display:flex;gap:8px} .row>*{flex:1}
 .tabs{display:flex;gap:6px;margin:10px 0} .tabs button{background:#e2e8f0;color:#111} .tabs button.active{background:#111827;color:#fff}
 .moalem{display:flex;gap:12px} .moalem img{width:70px;height:70px;border-radius:50%;object-fit:cover}
 .badge{background:#fef3c7;color:#92400e;padding:3px 8px;border-radius:20px;font-size:12px;font-weight:800}
+.badge-lock{background:#fee2e2;color:#991b1b;padding:3px 8px;border-radius:20px;font-size:12px;font-weight:800}
 .paybox{background:#f0fdf4;border:1px dashed #16a34a;padding:12px;border-radius:12px;font-size:14px;line-height:1.8}
 .gallery{display:flex;gap:8px;flex-wrap:wrap} .gallery img{width:80px;height:80px;border-radius:10px;object-fit:cover}
 .warn{background:#fffbeb;border:1px solid #fbbf24;padding:10px;border-radius:12px;font-size:13px;text-align:center}
+.lockbox{background:#fef2f2;border:2px solid #ef4444;padding:12px;border-radius:12px;text-align:center}
+.freebox{background:#f0fdf4;border:1px solid #16a34a;padding:12px;border-radius:12px;text-align:center}
 .hidden{display:none}
 </style>
 </head>
@@ -26,52 +29,57 @@ button{width:100%;padding:12px;border:0;border-radius:10px;font-weight:800;curso
 
 <div class="header">
 <h1>🛠️ HRAFIA</h1>
-<p id="welcomeText">معلمين × شركات</p>
+<p id="welcomeText">معلمين × شركات - بعقد مضمون</p>
 <div id="authTop"></div>
 </div>
 
-<div class="warn">⚠️ HRAFIA منصة للتواصل فقط. لا نتحمل مسؤولية أي اتفاق مالي بين المعلم و الشركة.</div>
+<div class="warn">⚠️ HRAFIA منصة للتواصل فقط. العقد بين المعلم و الشركة. لا يمكن إلغاء اشتراك PRO أثناء وجود عقد عمل نشط.</div>
 
-<!-- تسجيل الدخول -->
+<!-- تسجيل -->
 <div id="authCard" class="card">
-<h3 style="margin:0">🔐 دخول / تسجيل - بحال أي موقع</h3>
+<h3 style="margin:0">🔐 دخول / تسجيل</h3>
 <input id="authName" placeholder="سميتك / سمية الشركة">
 <input id="authPhone" placeholder="نمرتك: 06...">
 <input id="authPass" type="password" placeholder="كلمة السر">
 <select id="authType"><option value="معلم">أنا معلم 👷</option><option value="شركة">أنا شركة 🏢</option></select>
 <div class="row"><button class="btn-green" onclick="register()">تسجيل جديد ✅</button><button class="btn-dark" onclick="login()">دخول 🔓</button></div>
-<p style="font-size:12px;color:#666;text-align:center">كلمة السر كتبقى غير في تيليفونك، سجل و دخول بسهولة</p>
 </div>
 
-<!-- إعدادات البروفيل -->
+<!-- إعدادات -->
 <div id="profileCard" class="card hidden">
 <h3 style="margin:0">⚙️ إعدادات البروفيل ديالي</h3>
 <p id="myStatus" style="font-size:13px"></p>
 <input id="setName" placeholder="سميتك / سمية الشركة">
 <input id="setPhone" placeholder="نمرتك">
 <input id="setCity" placeholder="المدينة">
-<input id="setCompany" placeholder="سمية الشركة (إلا كنتي شركة) - مثال: شركة النور للبناء">
-<input id="setAvatar" placeholder="لينك تصويرتك الشخصية">
-<input id="setHarfa" placeholder="الحرفة: صباغ، نجار...">
+<input id="setCompany" placeholder="سمية الشركة">
+<input id="setAvatar" placeholder="لينك تصويرتك">
+<input id="setHarfa" placeholder="الحرفة">
 <input id="setPrice" placeholder="الثمن في النهار">
 <textarea id="setDesc" placeholder="شنو كتدير؟"></textarea>
 <button class="btn-blue" onclick="saveProfile()">حفظ الإعدادات 💾</button>
 <button class="btn-red" onclick="logout()">خروج 🚪</button>
 </div>
 
+<!-- العقود ديالي -->
+<div id="contractCard" class="card hidden">
+<h3 style="margin:0">📄 العقود ديالي - قفل الاشتراك</h3>
+<div id="myContracts"></div>
+</div>
+
 <!-- تصاور خدمتي -->
 <div id="workCard" class="card hidden">
 <h3 style="margin:0">📸 تصاور خدمتي</h3>
-<p style="font-size:13px">حط تصاور الخدمة ديالك باش الزبناء يتيقو فيك</p>
-<input id="workImg" placeholder="لينك تصويرة الخدمة - مثال من Google">
+<input id="workImg" placeholder="لينك تصويرة الخدمة">
 <button class="btn-dark" onclick="addWorkImg()">زيد تصويرة +</button>
 <div id="myGallery" class="gallery"></div>
 </div>
 
-<!-- ولّي PRO + الخلاص -->
+<!-- PRO + الخلاص + حبس -->
 <div id="proCard" class="card">
 <h3 style="margin:0">⭐ ولّي PRO - الخلاص</h3>
-<p id="proStatus" style="font-size:14px">حسابك حاليا: <b>عادي - فابور</b></p>
+<p id="proStatus">حسابك: <b>عادي - فابور</b></p>
+<div id="lockArea"></div>
 <div class="row">
 <button class="btn-gold" onclick="showPay('معلم')">معلم PRO<br>49 درهم / شهر</button>
 <button class="btn-gold" onclick="showPay('شركة')">شركة PRO<br>199 درهم / شهر</button>
@@ -83,8 +91,8 @@ button{width:100%;padding:12px;border:0;border-radius:10px;font-weight:800;curso
 <b>3- Orange Money:</b><br>رقم: <b>06 XX XX XX XX</b><br><br>
 <span id="payFor"></span>
 </div>
-<a href="https://wa.me/212600000000?text=سلام، بغيت نخلص PRO HRAFIA" target="_blank"><button class="btn-wa">📱 صيفط الروسي في WhatsApp باش نأكتيفيك</button></a>
-<button class="btn-green" onclick="activateProDemo()">جرب - أكتيفي PRO دابا (تجريبي) ✅</button>
+<a href="https://wa.me/212600000000?text=سلام، بغيت نخلص PRO HRAFIA" target="_blank"><button class="btn-wa">📱 صيفط الروسي في WhatsApp</button></a>
+<button class="btn-green" onclick="activateProDemo()">جرب - أكتيفي PRO دابا ✅</button>
 </div>
 </div>
 
@@ -92,9 +100,9 @@ button{width:100%;padding:12px;border:0;border-radius:10px;font-weight:800;curso
 <div class="card">
 <h3 style="margin:0">📢 إعلانات الشركات - طلب الخصاص</h3>
 <input id="adCompany" placeholder="سمية الشركة ديالك">
-<input id="adTitle" placeholder="شنو باغي؟ مثال: محتاجين 5 صباغة في طنجة">
-<input id="adPrice" placeholder="شحال غادي تخلص؟ مثال: 350 درهم / نهار">
-<textarea id="adDesc" placeholder="تفاصيل الخدمة..."></textarea>
+<input id="adTitle" placeholder="شنو باغي؟ مثال: محتاجين 5 صباغة">
+<input id="adPrice" placeholder="شحال غادي تخلص؟">
+<textarea id="adDesc" placeholder="تفاصيل..."></textarea>
 <button class="btn-dark" onclick="addAd()">نشر الإعلان 📢</button>
 </div>
 
@@ -119,21 +127,69 @@ let current=JSON.parse(localStorage.getItem('hrafia_current')||'null');
 let moalems=JSON.parse(localStorage.getItem('hrafia')||'[]');
 let ads=JSON.parse(localStorage.getItem('hrafia_ads')||'[]');
 let works=JSON.parse(localStorage.getItem('hrafia_works')||'[]');
-if(moalems.length==0){moalems=[{name:'محمد الصباغ',phone:'0612345678',harfa:'صباغ',city:'طنجة',price:'300 درهم',desc:'صباغة الديور',status:'✅ خاوي',img:'https://i.pravatar.cc/150?img=12',pro:true,company:''},{name:'شركة النور',phone:'0623456789',harfa:'بناء',city:'طنجة',price:'شركة',desc:'شركة بناء و أشغال',status:'✅ خاوي',img:'https://i.pravatar.cc/150?img=13',pro:true,company:'شركة النور للبناء'}];localStorage.setItem('hrafia',JSON.stringify(moalems));}
-function save(){localStorage.setItem('hrafia_users',JSON.stringify(users));localStorage.setItem('hrafia_current',JSON.stringify(current));localStorage.setItem('hrafia',JSON.stringify(moalems));localStorage.setItem('hrafia_ads',JSON.stringify(ads));localStorage.setItem('hrafia_works',JSON.stringify(works));}
-function register(){let n=document.getElementById('authName').value,p=document.getElementById('authPhone').value,pw=document.getElementById('authPass').value,t=document.getElementById('authType').value;if(!n||!p||!pw){alert('عمر كلشي');return;}let u={name:n,phone:p,pass:pw,type:t,pro:false,company:'',city:'',harfa:'',price:'',desc:'',img:''};users.push(u);current=u;save();updateUI();alert('مرحبا بيك في HRAFIA ✅ دابا عمر الإعدادات ديالك');}
-function login(){let p=document.getElementById('authPhone').value,pw=document.getElementById('authPass').value;let u=users.find(x=>x.phone==p&&x.pass==pw);if(!u){alert('النمرة ولا كلمة السر غالطة');return;}current=u;save();updateUI();alert('مرحبا بيك رجعتي '+u.name);}
+let contracts=JSON.parse(localStorage.getItem('hrafia_contracts')||'[]');
+if(moalems.length==0){moalems=[{name:'محمد الصباغ',phone:'0612345678',harfa:'صباغ',city:'طنجة',price:'300 درهم',desc:'صباغة الديور',status:'✅ خاوي',img:'https://i.pravatar.cc/150?img=12',pro:true,company:'',rating:4.8},{name:'شركة النور',phone:'0623456789',harfa:'بناء',city:'طنجة',price:'شركة',desc:'شركة بناء',status:'✅ خاوي',img:'https://i.pravatar.cc/150?img=13',pro:true,company:'شركة النور للبناء',rating:5}];localStorage.setItem('hrafia',JSON.stringify(moalems));}
+function save(){localStorage.setItem('hrafia_users',JSON.stringify(users));localStorage.setItem('hrafia_current',JSON.stringify(current));localStorage.setItem('hrafia',JSON.stringify(moalems));localStorage.setItem('hrafia_ads',JSON.stringify(ads));localStorage.setItem('hrafia_works',JSON.stringify(works));localStorage.setItem('hrafia_contracts',JSON.stringify(contracts));}
+function register(){let n=document.getElementById('authName').value,p=document.getElementById('authPhone').value,pw=document.getElementById('authPass').value,t=document.getElementById('authType').value;if(!n||!p||!pw){alert('عمر كلشي');return;}let u={name:n,phone:p,pass:pw,type:t,pro:false,company:'',city:'',harfa:'',price:'',desc:'',img:'',rating:5};users.push(u);current=u;save();updateUI();alert('مرحبا بيك ✅');}
+function login(){let p=document.getElementById('authPhone').value,pw=document.getElementById('authPass').value;let u=users.find(x=>x.phone==p&&x.pass==pw);if(!u){alert('النمرة ولا كلمة السر غالطة');return;}current=u;save();updateUI();alert('مرحبا '+u.name);}
 function logout(){current=null;save();location.reload();}
-function saveProfile(){if(!current)return;current.name=document.getElementById('setName').value||current.name;current.phone=document.getElementById('setPhone').value||current.phone;current.city=document.getElementById('setCity').value;current.company=document.getElementById('setCompany').value;current.img=document.getElementById('setAvatar').value;current.harfa=document.getElementById('setHarfa').value;current.price=document.getElementById('setPrice').value;current.desc=document.getElementById('setDesc').value;save();updateUI();alert('تحفظو الإعدادات ✅');}
-function addWorkImg(){let link=document.getElementById('workImg').value;if(!link){alert('حط لينك تصويرة');return;}works.push({phone:current?current.phone:'guest',img:link});save();renderWorks();document.getElementById('workImg').value='';}
+function saveProfile(){if(!current)return;current.name=document.getElementById('setName').value||current.name;current.phone=document.getElementById('setPhone').value||current.phone;current.city=document.getElementById('setCity').value;current.company=document.getElementById('setCompany').value;current.img=document.getElementById('setAvatar').value;current.harfa=document.getElementById('setHarfa').value;current.price=document.getElementById('setPrice').value;current.desc=document.getElementById('setDesc').value;save();updateUI();alert('تحفظو ✅');}
+function addWorkImg(){let link=document.getElementById('workImg').value;if(!link){alert('حط لينك');return;}works.push({phone:current?current.phone:'guest',img:link});save();renderWorks();document.getElementById('workImg').value='';}
 function renderWorks(){let list=works.filter(w=>current&&w.phone==current.phone);document.getElementById('myGallery').innerHTML=list.map(w=>`<img src="${w.img}">`).join('')||'باقي ما حطيتي حتى تصويرة';}
-function showPay(type){document.getElementById('payBox').classList.remove('hidden');document.getElementById('payFor').innerHTML='باغي تخلص: <b>'+type+' PRO</b>';window.scrollTo(0,300);}
-function activateProDemo(){if(!current){alert('سجل دخول بعدا');return;}current.pro=true;save();updateUI();alert('مبروك! وليتي PRO ⭐');}
-function addAd(){let a={company:document.getElementById('adCompany').value||(current?current.company||current.name:''),title:document.getElementById('adTitle').value,price:document.getElementById('adPrice').value,desc:document.getElementById('adDesc').value};if(!a.title){alert('كتب عنوان الإعلان');return;}ads.unshift(a);save();renderAds();alert('تنشر الإعلان ✅');}
+function showPay(type){document.getElementById('payBox').classList.remove('hidden');document.getElementById('payFor').innerHTML='باغي تخلص: <b>'+type+' PRO</b>';}
+function activateProDemo(){if(!current){alert('سجل دخول بعدا');return;}current.pro=true;save();updateUI();alert('مبروك وليتي PRO ⭐');}
+
+// === نظام العقود - قفل الاشتراك ===
+function hasActiveContract(phone){return contracts.some(c=>c.moalemPhone==phone && c.status=='نشط');}
+function startContract(moalemPhone, moalemName, companyName){
+if(!current){alert('سجل دخول بعدا باش تبدا عقد');return;}
+let price=prompt('شحال اتفقتو على الثمن؟ مثال: 350 درهم / نهار');
+if(!price) return;
+let days=prompt('شحال من نهار غادي تخدمو؟ مثال: 10');
+if(!days) days='؟';
+contracts.unshift({moalemPhone:moalemPhone, moalemName:moalemName, company:companyName||current.company||current.name, companyPhone:current.phone, price:price, days:days, status:'نشط', date:new Date().toLocaleDateString('ar-MA')});
+save();updateUI();alert('تم بدا العقد ✅ دابا المعلم مقفول، ما يقدرش يحبس PRO حتى تسالي الخدمة 🔒');
+}
+function finishContract(index){
+let c=contracts[index];
+let stars=prompt('شحال تعطيه من نجمة؟ من 1 حتى 5', '5');
+if(stars){c.status='سالات ✅'; c.rating=stars; save(); updateUI(); alert('سالات الخدمة ✅ دابا المعلم يقدر يحبس الاشتراك إلا بغا، و تزادت ليه '+stars+' نجوم');}
+}
+function cancelSub(){
+if(!current) return;
+if(hasActiveContract(current.phone)){
+alert('🔒 ما تقدرش تحبس دابا! عندك عقد نشط مع شركة. خاص الخدمة تسالي بعدا، عاد تقدر تحبس. تواصل مع الشركة.');
+return;
+}
+if(confirm('متأكد بغيتي تحبس PRO؟ غادي تولي حساب عادي و ما تبانش اللول في البحث.')){
+current.pro=false; save(); updateUI(); alert('تحبس الاشتراك، غادي تبقى حساب عادي. إلا بغيتي ترجع، خلص عاوتاني.');
+}
+}
+function renderContracts(){
+let mine=contracts.filter(c=>current && (c.moalemPhone==current.phone || c.companyPhone==current.phone));
+if(mine.length==0){document.getElementById('myContracts').innerHTML='باقي ما عندك حتى عقد'; return;}
+document.getElementById('myContracts').innerHTML=mine.map((c,i)=>{
+let realIndex=contracts.indexOf(c);
+let btn = c.status=='نشط' ? `<button class="btn-green" onclick="finishContract(${realIndex})">✅ سالات الخدمة - أكدها الشركة</button>` : `<b>✅ سالات - تقييم: ${c.rating||'-'} ⭐</b>`;
+return `<div style="border:1px solid #ddd;padding:10px;border-radius:10px;margin:6px 0"><b>👷 ${c.moalemName}</b> مع <b>🏢 ${c.company}</b><br>💰 ${c.price} | 📅 ${c.days} نهار | 📆 ${c.date}<br>الحالة: <b>${c.status}</b><br>${btn}</div>`;
+}).join('');
+}
+function renderLockArea(){
+if(!current){document.getElementById('lockArea').innerHTML=''; return;}
+let locked=hasActiveContract(current.phone);
+if(current.pro && locked){
+document.getElementById('lockArea').innerHTML=`<div class="lockbox"><b>🔒 الاشتراك مقفول</b><br>عندك عقد عمل نشط مع شركة، ما تقدرش تحبس PRO حتى تسالي الخدمة.<br>هادي هي الحماية ديال HRAFIA للشركة و ليك.</div>`;
+} else if(current.pro && !locked){
+document.getElementById('lockArea').innerHTML=`<div class="freebox"><b>✅ ما عندك حتى عقد نشط</b><br>تقدر تحبس الاشتراك إلا بغيتي.<br><button class="btn-red" onclick="cancelSub()">⏸️ حبس الاشتراك PRO</button></div>`;
+} else {
+document.getElementById('lockArea').innerHTML=`<div style="text-align:center;font-size:13px">إلا بغيتي تبان اللول و تجيك خدمات كتر، ولّي PRO ⭐</div>`;
+}
+}
+function addAd(){let a={company:document.getElementById('adCompany').value||(current?current.company||current.name:''),title:document.getElementById('adTitle').value,price:document.getElementById('adPrice').value,desc:document.getElementById('adDesc').value};if(!a.title){alert('كتب عنوان');return;}ads.unshift(a);save();renderAds();alert('تنشر ✅');}
 function renderAds(){document.getElementById('adsList').innerHTML=ads.map(a=>`<div class="card"><b>🏢 ${a.company}</b><br><b>${a.title}</b><br>💰 ${a.price}<p>${a.desc}</p><a href="https://wa.me/212600000000"><button class="btn-wa">تواصل مع الشركة</button></a></div>`).join('')||'';}
 function switchTab(t){document.getElementById('tab1').classList.toggle('active',t=='moalem');document.getElementById('tab2').classList.toggle('active',t=='ads');document.getElementById('tab3').classList.toggle('active',t=='search');document.getElementById('searchBox').classList.toggle('hidden',t!='search');if(t=='ads'){document.getElementById('list').innerHTML='';renderAds();}else{render();}}
-function render(){let fH=document.getElementById('fHarfa')?document.getElementById('fHarfa').value:'';let fC=document.getElementById('fCity')?document.getElementById('fCity').value.toLowerCase():'';let all=[...moalems];if(current&&current.type=='معلم')all.unshift({name:current.name,phone:current.phone,harfa:current.harfa||'معلم',city:current.city||'',price:current.price||'',desc:current.desc||'',status:'✅ خاوي',img:current.img||'',pro:current.pro,company:current.company||''});let html='';all.filter(m=>(!fH||m.harfa==fH)&&(!fC||(m.city||'').toLowerCase().includes(fC))).forEach(m=>{let w=works.filter(x=>x.phone==m.phone).map(x=>`<img src="${x.img}">`).join('');html+=`<div class="card"><div class="moalem"><img src="${m.img||'https://i.pravatar.cc/150'}"><div style="flex:1"><b>${m.name} ${m.pro?'<span class="badge">⭐ PRO</span>':''}</b><br><small>${m.company? '🏢 '+m.company+'<br>':''}${m.harfa} • ${m.city} • 💰 ${m.price}</small><p style="font-size:13px">${m.desc}</p><div class="gallery">${w}</div><div class="row"><a href="tel:${m.phone}" style="flex:1"><button class="btn-dark">📞 عيط</button></a><a href="https://wa.me/212${(m.phone||'').substring(1)}" target="_blank" style="flex:1"><button class="btn-wa">WhatsApp</button></a></div></div></div></div>`;});document.getElementById('list').innerHTML=html;document.getElementById('adsList').innerHTML='';}
-function updateUI(){if(current){document.getElementById('authCard').classList.add('hidden');document.getElementById('profileCard').classList.remove('hidden');document.getElementById('workCard').classList.remove('hidden');document.getElementById('welcomeText').innerHTML='مرحبا '+current.name+' - '+(current.pro?'⭐ PRO':'عادي');document.getElementById('authTop').innerHTML='<button class="btn-gold" onclick="showPay(\''+current.type+'\')">⭐ حسابي: '+(current.pro?'PRO':'عادي - ولّي PRO')+'</button>';document.getElementById('myStatus').innerHTML='نوع الحساب: <b>'+current.type+'</b> | الحالة: <b>'+(current.pro?'⭐ PRO - مخلص':'عادي - فابور')+'</b>';document.getElementById('proStatus').innerHTML='حسابك حاليا: <b>'+(current.pro?'⭐ PRO - مخلص ✅':'عادي - فابور')+'</b>';document.getElementById('setName').value=current.name;document.getElementById('setPhone').value=current.phone;document.getElementById('setCity').value=current.city||'';document.getElementById('setCompany').value=current.company||'';document.getElementById('setAvatar').value=current.img||'';document.getElementById('setHarfa').value=current.harfa||'';document.getElementById('setPrice').value=current.price||'';document.getElementById('setDesc').value=current.desc||'';document.getElementById('adCompany').value=current.company||current.name;renderWorks();}render();renderAds();}
+function render(){let fH=document.getElementById('fHarfa')?document.getElementById('fHarfa').value:'';let fC=document.getElementById('fCity')?document.getElementById('fCity').value.toLowerCase():'';let all=[...moalems];if(current&&current.type=='معلم')all.unshift({name:current.name,phone:current.phone,harfa:current.harfa||'معلم',city:current.city||'',price:current.price||'',desc:current.desc||'',status:'✅ خاوي',img:current.img||'',pro:current.pro,company:current.company||'',rating:current.rating||5});let html='';all.filter(m=>(!fH||m.harfa==fH)&&(!fC||(m.city||'').toLowerCase().includes(fC))).forEach(m=>{let w=works.filter(x=>x.phone==m.phone).map(x=>`<img src="${x.img}">`).join('');let locked=hasActiveContract(m.phone);html+=`<div class="card"><div class="moalem"><img src="${m.img||'https://i.pravatar.cc/150'}"><div style="flex:1"><b>${m.name} ${m.pro?'<span class="badge">⭐ PRO</span>':''} ${locked?'<span class="badge-lock">🔒 خدام دابا - عقد نشط</span>':''}</b><br><small>${m.company? '🏢 '+m.company+'<br>':''}${m.harfa} • ${m.city} • 💰 ${m.price} • ⭐ ${m.rating||5}</small><p style="font-size:13px">${m.desc}</p><div class="gallery">${w}</div><div class="row"><a href="tel:${m.phone}" style="flex:1"><button class="btn-dark">📞 عيط</button></a><a href="https://wa.me/212${(m.phone||'').substring(1)}" target="_blank" style="flex:1"><button class="btn-wa">WhatsApp</button></a></div><button class="btn-blue" onclick="startContract('${m.phone}','${m.name}','${current?current.company||current.name:''}')">▶️ بدا خدمة مع هاد المعلم - دير عقد</button></div></div></div>`;});document.getElementById('list').innerHTML=html;document.getElementById('adsList').innerHTML='';}
+function updateUI(){if(current){document.getElementById('authCard').classList.add('hidden');document.getElementById('profileCard').classList.remove('hidden');document.getElementById('workCard').classList.remove('hidden');document.getElementById('contractCard').classList.remove('hidden');document.getElementById('welcomeText').innerHTML='مرحبا '+current.name+' - '+(current.pro?'⭐ PRO':'عادي');document.getElementById('authTop').innerHTML='<button class="btn-gold">⭐ حسابي: '+(current.pro?'PRO':'عادي - ولّي PRO')+'</button>';document.getElementById('myStatus').innerHTML='نوع: <b>'+current.type+'</b> | الحالة: <b>'+(current.pro?'⭐ PRO':'عادي')+'</b> | عقد نشط: <b>'+(hasActiveContract(current.phone)?'🔒 آه - مقفول':'✅ لا')+'</b>';document.getElementById('proStatus').innerHTML='حسابك: <b>'+(current.pro?'⭐ PRO - مخلص ✅':'عادي - فابور')+'</b>';document.getElementById('setName').value=current.name;document.getElementById('setPhone').value=current.phone;document.getElementById('setCity').value=current.city||'';document.getElementById('setCompany').value=current.company||'';document.getElementById('setAvatar').value=current.img||'';document.getElementById('setHarfa').value=current.harfa||'';document.getElementById('setPrice').value=current.price||'';document.getElementById('setDesc').value=current.desc||'';document.getElementById('adCompany').value=current.company||current.name;renderWorks();}renderContracts();renderLockArea();render();renderAds();}
 updateUI();
 </script>
 </body>
