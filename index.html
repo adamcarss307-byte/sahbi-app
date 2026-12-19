@@ -1,10 +1,29 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>SOUQ - النسخة النهائية</title>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOUQ - النسخة النهائية</title>
+<!-- PWA - باش يتحيد اللين و يولي تطبيق -->
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#16a34a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SOUQ">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="icon" href="./icon-192.png">
 <style>*{box-sizing:border-box;font-family:system-ui}body{margin:0;background:#f1f5f9;padding:10px} .card{background:#fff;padding:14px;border-radius:16px;margin:10px 0} input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin:5px 0} button{width:100%;padding:12px;border:0;border-radius:10px;font-weight:800;cursor:pointer;margin:4px 0} .btn-dark{background:#111827;color:#fff} .btn-green{background:#16a34a;color:#fff} .btn-blue{background:#2563eb;color:#fff} .btn-gold{background:#fbbf24} .btn-red{background:#ef4444;color:#fff} .btn-wa{background:#25D366;color:#fff} .btn-gray{background:#e2e8f0} .btn-fb{background:#1877F2;color:#fff} .btn-tiktok{background:#000;color:#fff} .row{display:flex;gap:8px} .row>*{flex:1} .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px} .prod{background:#fff;border-radius:14px;overflow:hidden} .prod img{width:100%;height:150px;object-fit:cover} .prod div{padding:10px} .price{color:#16a34a;font-weight:900} .badge{font-size:11px;background:#dcfce7;padding:2px 7px;border-radius:20px} .hidden{display:none} .preview{width:100%;height:160px;object-fit:cover;border-radius:12px;display:none} .upload{border:2px dashed #2563eb;padding:14px;border-radius:12px;text-align:center;background:#eff6ff} .del{border:2px solid #ddd;padding:10px;border-radius:12px;text-align:center;cursor:pointer} .del.active{border-color:#16a34a;background:#f0fdf4} .storeCard{background:#fff;border-radius:16px;overflow:hidden;margin:10px 0} .storeCard .cover{width:100%;height:120px;object-fit:cover}</style>
 </head>
 <body>
 <div style="background:#111827;color:#fff;padding:16px;border-radius:16px;text-align:center"><h1 style="margin:0">🛍️ SOUQ - النسخة النهائية ✅</h1><p style="color:#fbbf24">تصاور حقيقية + توصيل + متاجر احترافية + ADS</p><p id="topUser" style="font-size:12px"></p></div>
+
+<!-- زر تثبيت التطبيق - باش يتحيد اللين -->
+<div id="installBox" class="card" style="background:#16a34a;color:#fff;text-align:center;display:none">
+<b>📲 بغيتي يتحيد اللين و يولي تطبيق؟</b><br>
+<button id="installBtn" class="btn-dark" style="margin-top:8px">⬇️ ثبت تطبيق SOUQ فالتيليفون</button>
+<small style="display:block;margin-top:6px">منين تثبتو - غادي يولي عندك ايقونة SOUQ فالتيليفون - بلا لينك - و خدام بلا انترنت</small>
+</div>
+
 <div style="background:#fef2f2;border:2px solid #ef4444;padding:10px;border-radius:12px;text-align:center;font-size:12px;margin:10px 0"><b>⚠️ المنصة غير مسؤولة على أي تحويل مالي.</b> شوف السلعة قبل ما تخلص.</div>
 <div class="card" style="background:#fff3cd"><b>🛠️ إلا باقي كيبان ليك القديم، ورك هنا:</b><button class="btn-red" onclick="clearAll()">🗑️ مسح كلشي القديم و بدا من جديد</button><small>هاد الزر كيمسح المتاجر و المنتوجات القدام اللي كانو كيبانو ليك و كيخلي غير الجداد</small></div>
 
@@ -42,4 +61,37 @@ function saveStore(){let s=stores.find(x=>x.ownerEmail==current.email);s.name=do
 function addProd(){let t=document.getElementById('pTitle').value,pr=document.getElementById('pPrice').value;if(!t||!pr){alert('عمر العنوان و الثمن');return;}if(!tmp.prod){alert('⚠️ خاصك تحط تصويرة حقيقية من تيليفونك بعدا - ورك على Choose File');return;}let s=stores.find(x=>x.ownerEmail==current.email);prods.unshift({title:t,price:pr,img:tmp.prod,desc:document.getElementById('pDesc').value,seller:s.name,sellerEmail:current.email});tmp.prod='';document.getElementById('prodPrev').style.display='none';save();render();alert('✅ تنشر بتصويرتك الحقيقية');}
 function selDel(c,txt){selD=c;selDTxt=txt;document.querySelectorAll('.del').forEach(d=>d.classList.remove('active'));if(c=='amana') document.getElementById('d1').classList.add('active');if(c=='aramex') document.getElementById('d2').classList.add('active');if(c=='ozon') document.getElementById('d3').classList.add('active');if(c=='moto') document.getElementById('d4').classList.add('active');document.getElementById('selDelTxt').innerText='ختارتي: '+txt;}
 function sendDel(){let n=document.getElementById('bName').value,p=document.getElementById('bPhone').value,a=document.getElementById('bAddr').value;if(!n||!p||!a){alert('عمر سمية و نمرة و عنوان الزبون');return;}let code='AM'+Math.floor(Math.random()*900000+100000);dels.unshift({buyer:n,company:selDTxt,code:code,status:'تم إرسال الطلب - غادي يجي الكورسي'});save();renderDel();alert('✅ صيفطنا الطلب لـ '+selDTxt+'\nكود التتبع: '+code);}
-function renderDel(){document.getElementById('delList').innerHTML=dels.map(d=>`<div style="border:1px solid #
+function renderDel(){document.getElementById('delList').innerHTML=dels.map(d=>`<div style="border:1px solid #ddd;padding:10px;border-radius:10px;margin:5px 0">📦 ${d.buyer} - ${d.company}<br>كود: <b>${d.code}</b><br>${d.status}</div>`).join('');}
+function makeAd(p,b){let t=prompt('شنو المنتوج اللي بغيتي تدير ليه إعلان؟');if(!t) return;ads.unshift({platform:p,budget:b,prod:t});save();renderAds();alert('✅ تم إنشاء إعلان '+p+' - '+b+' درهم');}
+function renderAds(){document.getElementById('adsList').innerHTML=ads.map(a=>`<div style="border:1px solid #ddd;padding:10px;border-radius:10px;margin:5px 0">${a.platform=='facebook'?'📘 Facebook':'🎵 TikTok'} - ${a.prod} - ${a.budget} درهم</div>`).join('');}
+function render(){document.getElementById('list').innerHTML=prods.map(p=>`<div class="prod"><img src="${p.img}"><div><b>${p.title}</b><br><span class="price">${p.price} درهم</span><br><small>${p.desc||''}</small><br><span class="badge">${p.seller}</span><br><button class="btn-wa" onclick="window.open('https://wa.me/212784972528?text='+encodeURIComponent('بغيت نشري: '+p.title))">واتساب 🟢</button></div></div>`).join('');document.getElementById('storesList').innerHTML=stores.map(s=>`<div class="storeCard"><img class="cover" src="${s.cover}"><div style="padding:12px;display:flex;gap:10px;align-items:center"><img src="${s.logo}" style="width:55px;height:55px;border-radius:50%;object-fit:cover"><div><b>${s.name} ${s.pro?'✅':''}</b><br><small>${s.desc} - ${s.city}</small><br><button class="btn-wa" style="width:auto;padding:6px 12px" onclick="window.open('https://wa.me/${s.phone}')">واتساب</button></div></div></div>`).join('');renderDel();renderAds();}
+function update(){if(current){document.getElementById('authCard').classList.add('hidden');document.getElementById('main').classList.remove('hidden');document.getElementById('topUser').innerText='مرحبا '+current.name+' ✅';}else{document.getElementById('authCard').classList.remove('hidden');document.getElementById('main').classList.add('hidden');}render();}
+update();
+</script>
+
+<!-- PWA - تسجيل Service Worker + زر التثبيت -->
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').then(()=>console.log('SOUQ PWA خدام ✅')).catch(e=>console.log(e));
+}
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('installBox').style.display = 'block';
+});
+document.getElementById('installBtn').addEventListener('click', async () => {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    const choice = await deferredPrompt.userChoice;
+    if (choice.outcome === 'accepted') {
+      document.getElementById('installBox').style.display = 'none';
+    }
+    deferredPrompt = null;
+  } else {
+    alert('في iPhone: ورك على زر المشاركة ⬆️ ثم "إضافة إلى الشاشة الرئيسية" \nفي Android: ورك على 3 نقاط ⋮ ثم "تثبيت التطبيق"');
+  }
+});
+</script>
+</body>
+</html>
