@@ -1,140 +1,45 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>توابل آسية</title>
-
-<!-- هادو هما اللي كيحيدو اللينك ديال github.io الفوق -->
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="توابل آسية">
-<meta name="theme-color" content="#166534">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
-
-<style>
-*{box-sizing:border-box;font-family:system-ui} body{margin:0;background:#f8fafc;padding:10px;padding-bottom:100px}
-.top{background:#166534;color:#fff;padding:14px;border-radius:14px;text-align:center} .top h1{margin:0}
-.status{padding:8px;border-radius:10px;text-align:center;font-size:13px;font-weight:800;margin:8px 0} .online{background:#dcfce7;color:#166534} .offline{background:#fee2e2;color:#991b1b} .weak{background:#fef3c7;color:#92400e}
-.box{background:#fff;padding:12px;border-radius:14px;margin:8px 0;box-shadow:0 2px 8px rgba(0,0,0,.05)}
-input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:5px 0;font-size:15px}
-button{width:100%;padding:12px;border:0;border-radius:10px;font-weight:800;cursor:pointer;margin:4px 0;font-size:15px}
-.btn-g{background:#16a34a;color:#fff} .btn-d{background:#111827;color:#fff} .btn-wa{background:#25D366;color:#fff} .btn-blue{background:#2563eb;color:#fff} .btn-gold{background:#fbbf24} .btn-red{background:#ef4444;color:#fff}
-.prod{background:#fff;border:1px solid #eee;border-radius:12px;padding:10px;margin:6px 0;display:flex;gap:10px;align-items:center}
-.prod img{width:70px;height:70px;object-fit:cover;border-radius:10px}
-.flex{display:flex;gap:6px} .flex button{flex:1} .qty button{width:32px;height:32px;padding:0;background:#eee;border-radius:6px;border:0}
-.track{border:2px solid #16a34a;padding:10px;border-radius:12px;background:#f0fdf4;margin:6px 0} .step{padding:4px 0;font-size:13px} .step.done{color:#16a34a;font-weight:800} .step.now{color:#2563eb;font-weight:800}
-.hide{display:none!important} .order{border:1px solid #eee;padding:10px;border-radius:10px;margin:6px 0;font-size:13px;background:#f8fafc}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #eee;z-index:99} .bottom div{text-align:center;font-size:12px;cursor:pointer} .bottom div.on{color:#166534;font-weight:800}
-</style>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>SOUQ - النسخة النهائية</title>
+<style>*{box-sizing:border-box;font-family:system-ui}body{margin:0;background:#f1f5f9;padding:10px} .card{background:#fff;padding:14px;border-radius:16px;margin:10px 0} input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin:5px 0} button{width:100%;padding:12px;border:0;border-radius:10px;font-weight:800;cursor:pointer;margin:4px 0} .btn-dark{background:#111827;color:#fff} .btn-green{background:#16a34a;color:#fff} .btn-blue{background:#2563eb;color:#fff} .btn-gold{background:#fbbf24} .btn-red{background:#ef4444;color:#fff} .btn-wa{background:#25D366;color:#fff} .btn-gray{background:#e2e8f0} .btn-fb{background:#1877F2;color:#fff} .btn-tiktok{background:#000;color:#fff} .row{display:flex;gap:8px} .row>*{flex:1} .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px} .prod{background:#fff;border-radius:14px;overflow:hidden} .prod img{width:100%;height:150px;object-fit:cover} .prod div{padding:10px} .price{color:#16a34a;font-weight:900} .badge{font-size:11px;background:#dcfce7;padding:2px 7px;border-radius:20px} .hidden{display:none} .preview{width:100%;height:160px;object-fit:cover;border-radius:12px;display:none} .upload{border:2px dashed #2563eb;padding:14px;border-radius:12px;text-align:center;background:#eff6ff} .del{border:2px solid #ddd;padding:10px;border-radius:12px;text-align:center;cursor:pointer} .del.active{border-color:#16a34a;background:#f0fdf4} .storeCard{background:#fff;border-radius:16px;overflow:hidden;margin:10px 0} .storeCard .cover{width:100%;height:120px;object-fit:cover}</style>
 </head>
 <body>
+<div style="background:#111827;color:#fff;padding:16px;border-radius:16px;text-align:center"><h1 style="margin:0">🛍️ SOUQ - النسخة النهائية ✅</h1><p style="color:#fbbf24">تصاور حقيقية + توصيل + متاجر احترافية + ADS</p><p id="topUser" style="font-size:12px"></p></div>
+<div style="background:#fef2f2;border:2px solid #ef4444;padding:10px;border-radius:12px;text-align:center;font-size:12px;margin:10px 0"><b>⚠️ المنصة غير مسؤولة على أي تحويل مالي.</b> شوف السلعة قبل ما تخلص.</div>
+<div class="card" style="background:#fff3cd"><b>🛠️ إلا باقي كيبان ليك القديم، ورك هنا:</b><button class="btn-red" onclick="clearAll()">🗑️ مسح كلشي القديم و بدا من جديد</button><small>هاد الزر كيمسح المتاجر و المنتوجات القدام اللي كانو كيبانو ليك و كيخلي غير الجداد</small></div>
 
-<div class="top"><h1 id="shopTitle">🌿 توابل آسية</h1><p>مراكش - كنوصلو ليك فينما كنتي</p><p style="font-size:11px">📞 0784 97 25 28 - خدامة وخا ماعندكش الريزو</p></div>
+<div id="authCard" class="card"><h3>🔐 دخول</h3><input id="loginEmail" placeholder="الإيميل"><input id="loginPass" type="password" placeholder="كلمة السر"><button class="btn-dark" onclick="doLogin()">دخول</button><input id="regName" placeholder="سميتك"><input id="regEmail" placeholder="الإيميل"><input id="regPhone" placeholder="النمرة"><input id="regPass" type="password" placeholder="كلمة السر"><button class="btn-green" onclick="doRegister()">حساب + متجر ✨</button></div>
 
-<div id="netStatus" class="status online">🟢 عندك الريزو - النسخة المزيانة خدامة</div>
+<div id="main" class="hidden">
+<div class="card"><h3>🏪 متجري الاحترافي - 1</h3><div class="upload"><b>🖼️ غلاف المتجر - تصويرة حقيقية من تيليفونك</b><br><input type="file" accept="image/*" onchange="up(event,'cover')"><img id="coverPrev" class="preview"></div><div class="upload" style="margin-top:8px"><b>👤 لوغو المتجر</b><br><input type="file" accept="image/*" onchange="up(event,'logo')"><img id="logoPrev" class="preview" style="width:80px;height:80px;border-radius:50%"></div><input id="storeName" placeholder="سمية المتجر"><textarea id="storeDesc" placeholder="وصف المتجر"></textarea><input id="storeCity" placeholder="المدينة"><input id="storePhone" placeholder="WhatsApp"><button class="btn-blue" onclick="saveStore()">💾 حفظ المتجر - غادي يبان احترافي</button></div>
 
-<div class="box" style="border:2px solid #111827">
-<b>📞 ماعندكش الريزو؟ كوموندي من هنا - بلا ريزو:</b>
-<a href="tel:0784972528" style="display:block;background:#16a34a;color:#fff;padding:12px;text-align:center;border-radius:10px;text-decoration:none;font-weight:800;margin:6px 0">📞 عيط لآدم دابا و كوموندي</a>
-<a href="sms:0784972528?body=سلام آدم، بغيت نكوموندي: كمون 2 كيلو" style="display:block;background:#111827;color:#fff;padding:12px;text-align:center;border-radius:10px;text-decoration:none;font-weight:800;margin:6px 0">📩 صيفط SMS - بلا ريزو</a>
-<a href="https://wa.me/212784972528?text=سلام آدم، بغيت نكوموندي" style="display:block;background:#25D366;color:#fff;padding:12px;text-align:center;border-radius:10px;text-decoration:none;font-weight:800;margin:6px 0">💬 واتساب - إلا عندك الريزو</a>
-<small style="color:#666">اللي عندو تيليفون عادي: يعيط ولا يصيفط SMS - ما كيحتاجش الريزو</small>
+<div class="card"><h3>📸 زيد منتوج - 2 - تصويرة حقيقية</h3><div class="upload"><b>📷 صور المنتوج من تيليفونك</b><br><input type="file" accept="image/*" onchange="up(event,'prod')" capture="environment"><img id="prodPrev" class="preview"><small>إلا ما حطيتيش تصويرة، ما غاديش يتنشر - خاص تصويرة حقيقية</small></div><input id="pTitle" placeholder="شنو كتبيع؟"><input id="pPrice" placeholder="الثمن"><textarea id="pDesc" placeholder="وصف"></textarea><button class="btn-dark" onclick="addProd()">📢 نشر</button></div>
+
+<div class="card"><h3>🚚 شركات التوصيل - 3 - اختار و صيفط</h3><div class="grid"><div class="del active" id="d1" onclick="selDel('amana','أمانة - 25 درهم')">📦 أمانة<br>25 درهم - 2-3 أيام</div><div class="del" id="d2" onclick="selDel('aramex','Aramex - 45 درهم')">🚀 Aramex<br>45 درهم - 24 ساعة</div><div class="del" id="d3" onclick="selDel('ozon','Ozon - 35 درهم')">🟠 Ozon<br>35 درهم - 1-2 أيام</div><div class="del" id="d4" onclick="selDel('moto','موطور - 20 درهم')">🏍️ موطور<br>20 درهم - نفس النهار</div></div><p id="selDelTxt" style="text-align:center;font-weight:800">ختارتي: أمانة - 25 درهم</p><input id="bName" placeholder="سمية الزبون"><input id="bPhone" placeholder="نمرة الزبون"><input id="bAddr" placeholder="عنوان الزبون"><button class="btn-green" onclick="sendDel()">📦 صيفط الطلب لشركة التوصيل</button><div id="delList"></div></div>
+
+<div class="card"><h3>📢 ADS - 4 - Facebook و TikTok - كيبان هنا واضح</h3><div style="background:#1877F2;color:#fff;padding:12px;border-radius:12px"><b>📘 Facebook Ads</b><br><button class="btn-dark" onclick="makeAd('facebook',50)">50 درهم - 2000 مشاهدة</button><button class="btn-dark" onclick="makeAd('facebook',100)">100 درهم - 5000 مشاهدة</button></div><div style="background:#000;color:#fff;padding:12px;border-radius:12px;margin-top:8px"><b>🎵 TikTok Ads</b><br><button class="btn-dark" onclick="makeAd('tiktok',50)">50 درهم - 4000 مشاهدة</button><button class="btn-dark" onclick="makeAd('tiktok',100)">100 درهم - 8000 مشاهدة</button></div><div id="adsList" style="margin-top:10px"></div></div>
+
+<div class="card"><button class="btn-red" onclick="logout()">خروج 🚪</button></div>
 </div>
 
-<div id="proMode">
-<div class="box"><b>🔍 قلب على شنو بغيتي</b><input id="search" placeholder="قلب على كمون، خرقوم، تحميرة..." oninput="render()"></div>
-<div class="box" style="background:#14532d;color:#fff"><b>🎁 عرض ديال اليوم</b><p style="font-size:13px;margin:4px 0">إلا خديتي أول مرة، كنقصو ليك 10% + التوصيل فابور إلا فتي 1000 درهم</p><img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400" style="width:100%;height:100px;object-fit:cover;border-radius:10px"></div>
-<div class="box"><b>🎬 فيديو ديال المحال</b><video src="" controls style="width:100%;border-radius:10px" poster="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400"></video><small>شوف بعينيك الجودة ديالنا</small></div>
-</div>
-
-<div id="liteMode" class="hide"><div class="box" style="background:#fef3c7"><b>⚡ نسخة خفيفة - خدامة وخا الريزو ضعيف</b><p style="font-size:12px;margin:4px 0">بلا تصاور و بلا فيديو - غير الكتابة باش تكوموندي دغيا</p></div></div>
-
-<div class="box"><b>🛒 شنو بغيتي؟ ختار و كوموندي</b><div id="prodList"></div></div>
-
-<div class="box">
-<b>🛒 السلة ديالك: <span id="cartTotal">0 درهم</span></b>
-<input id="cName" placeholder="سميتك - مثال: محمد">
-<input id="cPhone" placeholder="نمرتك - مثال: 06...">
-<input id="cAddr" placeholder="فين ساكن؟ الحومة + المدينة">
-<div style="background:#eff6ff;padding:10px;border-radius:10px;margin:6px 0"><b>📍 فين نجيبو ليك السلعة؟</b><p id="gpsText" style="font-size:12px">ورك هنا باش نعرفو فين كاين نتا</p><button class="btn-blue" onclick="getGPS()">📍 حدد بلاصتي بـ GPS</button><div id="gpsLink"></div></div>
-<button class="btn-wa" onclick="sendOrder('wa')">📲 صيفط الكوموند فواتساب</button>
-<button class="btn-g" onclick="sendOrder('sms')">📩 صيفط بـ SMS - بلا ريزو</button>
-<button class="btn-d" onclick="saveOffline()">💾 حفظ الطلبية - تصيفط ملي يرجع الريزو</button>
-</div>
-
-<div class="box"><b>🚚 فين وصلات السلعة ديالك؟ - تتبع الطلبية</b>
-<div id="myOrders">باقي مكومونديتي والو - كوموندي و غادي يبان ليك هنا فين وصلات</div>
-<div style="background:#f0fdf4;padding:10px;border-radius:10px;margin-top:8px;font-size:13px"><b>⏰ فوقاش غادي توصلك؟</b><br>• إلا كومونديتي قبل 12:00 - توصلك <b>غدا الصباح</b><br>• إلا كومونديتي بعد 12:00 - توصلك <b>بعد غدا</b><br>• مراكش: <b>نفس النهار</b> إلا كومونديتي قبل 10:00</div>
-</div>
-
-<div class="box"><b>💬 هضر مع آدم دابا</b><p style="font-size:13px">إلا عندك شي سؤال على الثمن ولا الجودة، هضر معايا نيشان:</p>
-<div class="flex"><button class="btn-wa" onclick="window.open('https://wa.me/212784972528','_blank')">واتساب</button><button class="btn-g" onclick="window.location.href='tel:0784972528'">عيط ليا</button></div></div>
-
-<div class="box"><b>⭐ شنو بانت ليك السلعة؟ قيمها</b><p style="font-size:13px">ورك على النجمة - إلا عجباتك السلعة دير 5، إلا ما عجباتكش دير 1 و قوليا علاش</p><div id="rateList"></div></div>
-
-<div class="box"><b>⚙️ Admin - غير ديال آدم</b><button class="btn-d" onclick="openAdmin()">دخول Admin</button>
-<div id="adminPanel" class="hide">
-<h3>بدل معلوماتك</h3>
-<label>سمية المحال:</label><input id="setName" value="توابل آسية">
-<label>نمرتك:</label><input id="setPhone" value="0784 97 25 28">
-<label>نمرة واتساب (212...):</label><input id="setWA" value="212784972528">
-<label>الكود ديال Admin:</label><input id="setCode" value="1234">
-<button class="btn-g" onclick="saveSettings()">💾 حفظ - تبدلات كلشي</button>
-<h3>زيد منتوج جديد</h3><input id="pName" placeholder="سمية المنتوج - مثال: كمون"><input id="pPrice" type="number" placeholder="الثمن - مثال: 28"><button class="btn-g" onclick="addProd()">زيد المنتوج</button><div id="adminProds"></div>
-<h3>الطلبات - بدل الحالة باش الزبون يعرف فين وصلات</h3><div id="adminOrders"></div>
-<button class="btn-red" onclick="closeAdmin()" style="background:#ef4444;color:#fff">خروج</button>
-</div></div>
-
-<div class="bottom"><div class="on" onclick="window.scrollTo(0,0)">🏠<br>الدار</div><div onclick="document.getElementById('prodList').scrollIntoView()">🧺<br>السلعة</div><div onclick="document.getElementById('myOrders').scrollIntoView()">📦<br>فين وصلات؟</div><div onclick="window.open('https://wa.me/212784972528','_blank')">💬<br>واتساب</div></div>
+<div class="card"><h3>🏪 المتاجر الاحترافية</h3></div><div id="storesList"></div><div id="list" class="grid"></div>
 
 <script>
-let settings=JSON.parse(localStorage.getItem('adam_univ_settings')||'{"name":"توابل آسية","phone":"0784 97 25 28","wa":"212784972528","code":"1234"}');
-let products=JSON.parse(localStorage.getItem('adam_univ_prods')||'null')||[
-{name:'كمون',price:28,emoji:'🟠',img:'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400'},
-{name:'خرقوم بلدي',price:120,emoji:'🟡',img:'https://images.unsplash.com/photo-1615485500834-bc10199bc727?w=400'},
-{name:'تحميرة',price:40,emoji:'🔴',img:'https://images.unsplash.com/photo-1583258292688-d0213dc5a3a8?w=400'},
-{name:'إبزار',price:120,emoji:'⚫',img:'https://images.unsplash.com/photo-1506368249639-73a05d6f6488?w=400'},
-{name:'قرفة',price:36,emoji:'🟤',img:'https://images.unsplash.com/photo-1587132137056-4e4e0a2e5b4c?w=400'},
-{name:'سكينجبير',price:60,emoji:'🟢',img:'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=400'},
-{name:'زنجلان',price:40,emoji:'🟤',img:'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400'},
-{name:'أتاي',price:50,emoji:'🍵',img:'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400'},
-];
-let cart={}; let orders=JSON.parse(localStorage.getItem('adam_univ_orders')||'[]'); let myGPS=''; let isOnline=navigator.onLine; let isWeak=false; let ratings=JSON.parse(localStorage.getItem('adam_ratings')||'{}');
-function save(){localStorage.setItem('adam_univ_settings',JSON.stringify(settings));localStorage.setItem('adam_univ_prods',JSON.stringify(products));localStorage.setItem('adam_univ_orders',JSON.stringify(orders));localStorage.setItem('adam_ratings',JSON.stringify(ratings));}
-function checkNet(){isOnline=navigator.onLine; let conn=navigator.connection; let eff=conn?conn.effectiveType:''; let st=document.getElementById('netStatus'); if(!isOnline){st.className='status offline'; st.textContent='🔴 ماعندكش الريزو - النسخة العادية خدامة - كوموندي بـ SMS ولا عيط ليا'; document.getElementById('proMode').classList.add('hide'); document.getElementById('liteMode').classList.remove('hide'); isWeak=true;} else if(eff=='2g'||eff=='slow-2g'||eff=='3g'){st.className='status weak'; st.textContent='🟡 الريزو ضعيف - نجمة 6 / نجمة 3 - النسخة الخفيفة خدامة - بلا تصاور باش تكوموندي دغيا'; document.getElementById('proMode').classList.add('hide'); document.getElementById('liteMode').classList.remove('hide'); isWeak=true;} else {st.className='status online'; st.textContent='🟢 عندك الريزو مزيان - النسخة المزيانة خدامة - تصاور و فيديو'; document.getElementById('proMode').classList.remove('hide'); document.getElementById('liteMode').classList.add('hide'); isWeak=false;} render();}
-window.addEventListener('online',checkNet); window.addEventListener('offline',checkNet);
-function render(){
-document.getElementById('shopTitle').textContent='🌿 '+settings.name;
-let q=document.getElementById('search')?document.getElementById('search').value:'';
-let f=products.filter(p=>p.name.includes(q));
-document.getElementById('prodList').innerHTML=f.map(p=>{let idx=products.indexOf(p); return `<div class="prod">${!isWeak?`<img src="${p.img}">`:`<span style="font-size:22px">${p.emoji}</span>`}<div style="flex:1"><b>${p.name}</b><br><small>${p.price} درهم / كيلو</small><br><span style="color:#f59e0b">★★★★☆</span></div><div style="display:flex;gap:4px;align-items:center" class="qty"><button onclick="chg(${idx},-1)">-</button><b>${cart[idx]||0}</b><button onclick="chg(${idx},1)">+</button></div></div>`}).join('');
-let t=Object.keys(cart).reduce((s,k)=>s+cart[k]*products[k].price,0); document.getElementById('cartTotal').textContent=t+' درهم';
-document.getElementById('myOrders').innerHTML=orders.map((o,i)=>`<div class="order"><b>${o.code}</b> - ${o.status}<br>${o.items}<br>${o.total} درهم<br><div class="track"><div class="step ${o.track>=1?'done':''}">✅ وصلاتني الطلبية ديالك - ${o.date}</div><div class="step ${o.track==2?'now':o.track>2?'done':''}">📦 كنوجدوها ليك فالمحال</div><div class="step ${o.track==3?'now':o.track>3?'done':''}">🛵 الكورسي خرج - غادي توصلك ${o.eta||'غدا'}</div><div class="step ${o.track>=4?'done':''}">🏠 وصلات لعندك ✅</div>${o.gps?`<a href="${o.gps}" target="_blank">📍 شوف بلاصتك فالخريطة</a>`:''}</div><button class="btn-red" onclick="cancelOrder(${i})" style="background:#ef4444;color:#fff">حيد الطلبية - ما بقيتش بغيتها</button></div>`).join('')||'باقي مكومونديتي والو';
-document.getElementById('rateList').innerHTML=products.slice(0,4).map(p=>`<div style="display:flex;justify-content:space-between;padding:6px 0">${p.name}<span style="color:#f59e0b;font-size:18px">${[1,2,3,4,5].map(s=>`<span onclick="rate('${p.name}',${s})" style="cursor:pointer">${s<=(ratings[p.name]||0)?'★':'☆'}</span>`).join('')}</span></div>`).join('');
-document.getElementById('setName').value=settings.name; document.getElementById('setPhone').value=settings.phone; document.getElementById('setWA').value=settings.wa; document.getElementById('setCode').value=settings.code;
-document.getElementById('adminProds').innerHTML=products.map((p,i)=>`<div style="display:flex;justify-content:space-between;padding:6px;border-bottom:1px solid #eee">${p.emoji} ${p.name} - ${p.price}<button onclick="delProd(${i})" style="width:auto;background:#ef4444;color:#fff;border:0;border-radius:6px;padding:4px 8px">حيد</button></div>`).join('');
-document.getElementById('adminOrders').innerHTML=orders.map((o,i)=>`<div class="order"><b>${o.code}</b> - ${o.status}<br>${o.items}<br><div class="flex"><button class="btn-g" onclick="setTrack(${i},2,'📦 كنوجدوها ليك')">📦 كنوجدوها</button><button class="btn-blue" onclick="setTrack(${i},3,'🛵 الكورسي خرج')">🛵 خرج</button><button class="btn-d" onclick="setTrack(${i},4,'✅ وصلات')">✅ وصلات</button></div><button class="btn-wa" onclick="sendBon(${i})">📲 صيفط البون فواتساب</button></div>`).join('')||'باقي والو';
-}
-function chg(i,d){cart[i]=Math.max(0,(cart[i]||0)+d); if(cart[i]==0) delete cart[i]; render();}
-function rate(n,s){ratings[n]=s; save(); render(); alert('شكرا بزاف - عطيتي '+s+' نجمات لـ '+n+' ⭐');}
-function getGPS(){if(!navigator.geolocation){alert('التيليفون ديالك ما كيديرش GPS');return;} navigator.geolocation.getCurrentPosition(p=>{myGPS=`https://www.google.com/maps?q=${p.coords.latitude},${p.coords.longitude}`; document.getElementById('gpsText').textContent='صافي ✅ عرفنا فين كاين نتا'; document.getElementById('gpsLink').innerHTML=`<a href="${myGPS}" target="_blank">📍 شوف بلاصتي</a>`; alert('صافي ✅');},()=>alert('خاصك تسمح لينا نعرفو بلاصتك - ورك على Allow')); }
-function buildMsg(){let n=document.getElementById('cName').value; let ph=document.getElementById('cPhone').value; let ad=document.getElementById('cAddr').value; let items=Object.keys(cart).map(k=>`• ${products[k].name} × ${cart[k]} = ${cart[k]*products[k].price} درهم`).join('\n'); let total=Object.keys(cart).reduce((s,k)=>s+cart[k]*products[k].price,0); let eta=new Date(Date.now()+86400000).toLocaleDateString('ar-MA'); return {msg:`سلام ${settings.name} 👋 طلبية جديدة\nشكون؟ ${n}\nنمرتو: ${ph}\nفين ساكن؟ ${ad}\n${myGPS?'\n📍 بلاصتو: '+myGPS+'\n':''}\n${items}\n\nشحال؟ ${total} درهم\nفوقاش توصلو؟ ${eta}`, total, items, eta};}
-function sendOrder(type){if(Object.keys(cart).length==0){alert('ختار شي حاجة بعدا - ورك على +');return;} let n=document.getElementById('cName').value; let ph=document.getElementById('cPhone').value; if(!n||!ph){alert('كتب سميتك و نمرتك بعدا');return;} let b=buildMsg(); let code='AM'+Math.floor(Math.random()*900000+100000); orders.unshift({code,items:b.items.replace(/\n/g,'<br>'),total:b.total,status:'⏳ كنتسناو نأكدوها',date:new Date().toLocaleString('ar-MA'),gps:myGPS,track:1,eta:b.eta}); save(); render(); if(type=='wa') window.open(`https://wa.me/${settings.wa}?text=${encodeURIComponent(b.msg+'\nالكود: '+code)}`,'_blank'); else window.location.href=`sms:${settings.phone.replace(/\s/g,'')}?body=${encodeURIComponent(b.msg)}`; cart={}; save(); render(); alert('صافي ✅ مشات الطلبية - غادي توصلك '+b.eta+' - تقدر تشوف فين وصلات فـ فين وصلات؟');}
-function saveOffline(){let b=buildMsg(); localStorage.setItem('adam_offline',b.msg); alert('تحفظات ✅ ملي يرجع الريزو، غادي نصيفطها بوحدي');}
-function cancelOrder(i){orders[i].status='❌ حيدتيها'; save(); render(); window.open(`https://wa.me/${settings.wa}?text=${encodeURIComponent('سلام آدم، ما بقيتش بغيت الطلبية '+orders[i].code)}`,'_blank');}
-function setTrack(i,st,txt){orders[i].track=st; orders[i].status=txt; save(); render(); alert('صافي ✅ الزبون غادي يشوف: '+txt);}
-function sendBon(i){let o=orders[i]; window.open(`https://wa.me/${settings.wa}?text=${encodeURIComponent('البون ديال '+o.code+' - '+o.total+' درهم - '+o.status)}`,'_blank');}
-function openAdmin(){let c=prompt('دخل الكود ديال Admin:'); if(c==settings.code){document.getElementById('adminPanel').classList.remove('hide'); render();} else if(c) alert('الكود غالط - عاود جرب');}
-function closeAdmin(){document.getElementById('adminPanel').classList.add('hide');}
-function saveSettings(){settings={name:document.getElementById('setName').value,phone:document.getElementById('setPhone').value,wa:document.getElementById('setWA').value,code:document.getElementById('setCode').value}; save(); render(); alert('صافي ✅ تبدلات السمية و النمرة و الكود');}
-function addProd(){let n=document.getElementById('pName').value; let pr=parseInt(document.getElementById('pPrice').value); if(!n||!pr){alert('كتب السمية و الثمن بعدا');return;} products.push({name:n,price:pr,emoji:'🌶️',img:''}); save(); render(); alert('تزاد ✅');}
-function delProd(i){products.splice(i,1); save(); render();}
-checkNet();
-window.addEventListener('online',()=>{let off=localStorage.getItem('adam_offline'); if(off){ if(confirm('رجع الريزو ✅ كاينة طلبية محفوظة، نصيفطوها دابا فواتساب؟')){ window.open(`https://wa.me/${settings.wa}?text=${encodeURIComponent(off)}`,'_blank'); localStorage.removeItem('adam_offline');}}});
-</script>
-</body>
-</html>
+let users=JSON.parse(localStorage.getItem('souq_final_users')||'[]');
+let stores=JSON.parse(localStorage.getItem('souq_final_stores')||'[]');
+let current=JSON.parse(localStorage.getItem('souq_final_current')||'null');
+let prods=JSON.parse(localStorage.getItem('souq_final_prods')||'[]');
+let ads=JSON.parse(localStorage.getItem('souq_final_ads')||'[]');
+let dels=JSON.parse(localStorage.getItem('souq_final_dels')||'[]');
+let tmp={}, selD='amana', selDTxt='أمانة - 25 درهم';
+function save(){localStorage.setItem('souq_final_users',JSON.stringify(users));localStorage.setItem('souq_final_stores',JSON.stringify(stores));localStorage.setItem('souq_final_current',JSON.stringify(current));localStorage.setItem('souq_final_prods',JSON.stringify(prods));localStorage.setItem('souq_final_ads',JSON.stringify(ads));localStorage.setItem('souq_final_dels',JSON.stringify(dels));}
+function clearAll(){if(confirm('تمسح كلشي القديم و تبدا من جديد؟')){localStorage.clear();location.reload();}}
+function up(e,t){let f=e.target.files[0];if(!f) return;let r=new FileReader();r.onload=function(ev){tmp[t]=ev.target.result;if(t=='cover'){document.getElementById('coverPrev').src=ev.target.result;document.getElementById('coverPrev').style.display='block';}if(t=='logo'){document.getElementById('logoPrev').src=ev.target.result;document.getElementById('logoPrev').style.display='block';}if(t=='prod'){document.getElementById('prodPrev').src=ev.target.result;document.getElementById('prodPrev').style.display='block';}alert('✅ تصويرة حقيقية تحطات من تيليفونك');};r.readAsDataURL(f);}
+function doLogin(){let id=document.getElementById('loginEmail').value,pw=document.getElementById('loginPass').value;let u=users.find(x=>(x.email==id||x.phone==id)&&x.pass==pw);if(!u){alert('غالط');return;}current=u;save();update();}
+function doRegister(){let n=document.getElementById('regName').value,e=document.getElementById('regEmail').value,p=document.getElementById('regPhone').value,pw=document.getElementById('regPass').value;if(!n||!e||!p||!pw){alert('عمر كلشي');return;}let u={name:n,email:e,phone:p,pass:pw};users.push(u);stores.push({ownerEmail:e,name:n+' Shop',desc:'متجر جديد',logo:'https://i.pravatar.cc/150?u='+e,cover:'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80',city:'طنجة',phone:p,pro:false});current=u;save();update();alert('مبروك ✅ دابا كمل متجرك بتصاور حقيقية');}
+function logout(){current=null;save();location.reload();}
+function saveStore(){let s=stores.find(x=>x.ownerEmail==current.email);s.name=document.getElementById('storeName').value||s.name;s.desc=document.getElementById('storeDesc').value||s.desc;s.city=document.getElementById('storeCity').value||s.city;s.phone=document.getElementById('storePhone').value||s.phone;if(tmp.cover) s.cover=tmp.cover;if(tmp.logo) s.logo=tmp.logo;s.pro=true;save();update();render();alert('✅ تحفظ المتجر الاحترافي بتصاورك الحقيقية');}
+function addProd(){let t=document.getElementById('pTitle').value,pr=document.getElementById('pPrice').value;if(!t||!pr){alert('عمر العنوان و الثمن');return;}if(!tmp.prod){alert('⚠️ خاصك تحط تصويرة حقيقية من تيليفونك بعدا - ورك على Choose File');return;}let s=stores.find(x=>x.ownerEmail==current.email);prods.unshift({title:t,price:pr,img:tmp.prod,desc:document.getElementById('pDesc').value,seller:s.name,sellerEmail:current.email});tmp.prod='';document.getElementById('prodPrev').style.display='none';save();render();alert('✅ تنشر بتصويرتك الحقيقية');}
+function selDel(c,txt){selD=c;selDTxt=txt;document.querySelectorAll('.del').forEach(d=>d.classList.remove('active'));if(c=='amana') document.getElementById('d1').classList.add('active');if(c=='aramex') document.getElementById('d2').classList.add('active');if(c=='ozon') document.getElementById('d3').classList.add('active');if(c=='moto') document.getElementById('d4').classList.add('active');document.getElementById('selDelTxt').innerText='ختارتي: '+txt;}
+function sendDel(){let n=document.getElementById('bName').value,p=document.getElementById('bPhone').value,a=document.getElementById('bAddr').value;if(!n||!p||!a){alert('عمر سمية و نمرة و عنوان الزبون');return;}let code='AM'+Math.floor(Math.random()*900000+100000);dels.unshift({buyer:n,company:selDTxt,code:code,status:'تم إرسال الطلب - غادي يجي الكورسي'});save();renderDel();alert('✅ صيفطنا الطلب لـ '+selDTxt+'\nكود التتبع: '+code);}
+function renderDel(){document.getElementById('delList').innerHTML=dels.map(d=>`<div style="border:1px solid #
