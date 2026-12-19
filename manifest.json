@@ -1,26 +1,33 @@
 {
-  "name": "عطرية آدم - خاصة بأصحاب المحلات",
-  "short_name": "عطرية آدم",
-  "description": "أبليكاسيون عطرية آدم - كوموندي العطرية من التيليفون - خاصة بأصحاب المحلات التجارية - توصيل سريع - مراكش",
+  "name": "توابل آسية - خاصة بأصحاب المحلات",
+  "short_name": "توابل آسية",
+  "description": "أبليكاسيون توابل آسية - كوموندي العطرية من التيليفون - خاصة بأصحاب المحلات التجارية - توصيل سريع - مراكش",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "/sahbi-app/",
+  "scope": "/sahbi-app/",
   "display": "standalone",
   "background_color": "#166534",
   "theme_color": "#166534",
   "orientation": "portrait",
   "icons": [
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/2965/2965567.png",
+      "src": "icon.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/2965/2965567.png",
+      "src": "icon.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
