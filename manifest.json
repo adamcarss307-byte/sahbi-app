@@ -1,7 +1,7 @@
 {
-  "name": "SOUQ - سوق توابل آسية",
-  "short_name": "SOUQ",
-  "description": "تطبيق سوق توابل آسية - يخدم بلا انترنت",
+  "name": "BEHAR -سوق توابل ",
+  "short_name": "BEHAR",
+  "description": "تطبيق سوق توابل  - يخدم بلا انترنت",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#ffffff",
